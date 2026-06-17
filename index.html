@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birthday Countdown · For My Love Alma 🎀</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Local-only project: fonts are optional. If offline, system fallbacks are used. -->
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%80%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <!-- Reusable Hello Kitty inspired SVG (used by JS to clone) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="kitty" viewBox="0 0 120 110">
+        <!-- Head -->
+        <ellipse cx="60" cy="62" rx="48" ry="40" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/>
+        <!-- Ears -->
+        <path d="M14 44 L26 18 L40 42 Z" fill="#ffffff" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M106 44 L94 18 L80 42 Z" fill="#ffffff" stroke="#1a1a1a" stroke-width="2" stroke-linejoin="round"/>
+        <!-- Inner ear blush -->
+        <path d="M22 36 L26 24 L33 36 Z" fill="#ffd1e6"/>
+        <path d="M98 36 L94 24 L87 36 Z" fill="#ffd1e6"/>
+        <!-- Cheeks -->
+        <circle cx="30" cy="70" r="6" fill="#ffd1e6" opacity="0.85"/>
+        <circle cx="90" cy="70" r="6" fill="#ffd1e6" opacity="0.85"/>
+        <!-- Eyes -->
+        <ellipse cx="44" cy="60" rx="3.2" ry="4.2" fill="#1a1a1a"/>
+        <ellipse cx="76" cy="60" rx="3.2" ry="4.2" fill="#1a1a1a"/>
+        <ellipse cx="44.8" cy="58.5" rx="1.1" ry="1.4" fill="#ffffff"/>
+        <ellipse cx="76.8" cy="58.5" rx="1.1" ry="1.4" fill="#ffffff"/>
+        <!-- Nose -->
+        <ellipse cx="60" cy="69" rx="3" ry="2.2" fill="#f6c66b"/>
+        <!-- Whiskers -->
+        <g stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round">
+          <line x1="14" y1="64" x2="32" y2="66"/>
+          <line x1="14" y1="72" x2="32" y2="72"/>
+          <line x1="14" y1="80" x2="32" y2="78"/>
+          <line x1="106" y1="64" x2="88" y2="66"/>
+          <line x1="106" y1="72" x2="88" y2="72"/>
+          <line x1="106" y1="80" x2="88" y2="78"/>
+        </g>
+        <!-- Bow -->
+        <g>
+          <path d="M82 30 q10 -6 16 0 q-4 10 -16 10 q-12 0 -16 -10 q6 -6 16 0z" fill="#ff5fa2" stroke="#1a1a1a" stroke-width="1.6" stroke-linejoin="round"/>
+          <circle cx="82" cy="35" r="3.4" fill="#ffffff" stroke="#1a1a1a" stroke-width="1.4"/>
+          <circle cx="82" cy="35" r="1.2" fill="#ff5fa2"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Floating decorations layer -->
+  <div class="bg-layer" aria-hidden="true">
+    <div class="grain"></div>
+    <div class="sparkles" id="sparkles"></div>
+    <div class="hearts" id="hearts"></div>
+    <div class="stars" id="stars"></div>
+    <div class="ribbons" id="ribbons"></div>
+    <div class="kitties" id="kitties"></div>
+  </div>
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="kitty-mini" aria-hidden="true">
+        <!-- Mini Hello Kitty inspired SVG -->
+        <svg viewBox="0 0 64 64" width="36" height="36" aria-hidden="true">
+          <ellipse cx="32" cy="36" rx="24" ry="20" fill="#ffffff" stroke="#111" stroke-width="1.5"/>
+          <path d="M10 24 L16 14 L22 22 Z" fill="#ffffff" stroke="#111" stroke-width="1.5"/>
+          <path d="M54 24 L48 14 L42 22 Z" fill="#ffffff" stroke="#111" stroke-width="1.5"/>
+          <circle cx="24" cy="36" r="2" fill="#111"/>
+          <circle cx="40" cy="36" r="2" fill="#111"/>
+          <ellipse cx="32" cy="40" rx="2.2" ry="1.6" fill="#ffd166"/>
+          <g>
+            <path d="M44 28 q4 -2 6 0 q-2 4 -6 4 q-4 0 -6 -4 q2 -2 6 0z" fill="#ff5fa2"/>
+            <circle cx="44" cy="29" r="1.2" fill="#ffffff"/>
+          </g>
+        </svg>
+      </span>
+      <h1 class="brand-title">Alma's Birthday</h1>
+    </div>
+    <button id="openSettings" class="icon-btn" data-testid="open-settings-btn" aria-label="Open settings">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+    </button>
+  </header>
+
+  <!-- Main countdown -->
+  <main class="container" id="countdownView">
+    <p class="eyebrow" data-testid="eyebrow-text">A little countdown · for my favorite person</p>
+    <h2 class="headline">
+      Counting every <span class="shimmer">sparkle</span><br/>
+      until <em>your</em> big day, Alma <span class="heart-pop" aria-hidden="true">♥</span>
+    </h2>
+
+    <!-- Hero Hello Kitty trio -->
+    <div class="kitty-hero" aria-hidden="true" data-testid="kitty-hero">
+      <svg class="kitty-svg kitty-side"><use href="#kitty"/></svg>
+      <svg class="kitty-svg kitty-main"><use href="#kitty"/></svg>
+      <svg class="kitty-svg kitty-side"><use href="#kitty"/></svg>
+    </div>
+
+    <section class="countdown" aria-live="polite" data-testid="countdown-section">
+      <div class="unit" data-testid="unit-days">
+        <div class="num" id="days">000</div>
+        <div class="lbl">Days</div>
+      </div>
+      <div class="colon" aria-hidden="true">:</div>
+      <div class="unit" data-testid="unit-hours">
+        <div class="num" id="hours">00</div>
+        <div class="lbl">Hours</div>
+      </div>
+      <div class="colon" aria-hidden="true">:</div>
+      <div class="unit" data-testid="unit-minutes">
+        <div class="num" id="minutes">00</div>
+        <div class="lbl">Minutes</div>
+      </div>
+      <div class="colon" aria-hidden="true">:</div>
+      <div class="unit pulse" data-testid="unit-seconds">
+        <div class="num" id="seconds">00</div>
+        <div class="lbl">Seconds</div>
+      </div>
+    </section>
+
+    <p class="target-line">
+      Target: <span id="targetDateDisplay" data-testid="target-date-display">—</span>
+    </p>
+
+    <div class="actions">
+      <button id="musicToggle" class="pill-btn" data-testid="music-toggle-btn" aria-pressed="false">
+        <span class="dot"></span>
+        <span id="musicLabel">Play soft melody</span>
+      </button>
+      <button id="quickPreview" class="ghost-btn" data-testid="preview-btn">Preview birthday surprise</button>
+    </div>
+  </main>
+
+  <!-- Birthday celebration view -->
+  <section class="celebration hidden" id="celebrationView" data-testid="celebration-view" aria-hidden="true">
+    <canvas id="confettiCanvas" class="confetti-canvas"></canvas>
+    <div class="cake-wrap">
+      <svg class="kitty-svg kitty-celebrate" aria-hidden="true"><use href="#kitty"/></svg>
+      <div class="cake" aria-hidden="true">
+        <div class="flame"></div>
+        <div class="candle"></div>
+        <div class="layer top"></div>
+        <div class="layer mid"></div>
+        <div class="layer bottom"></div>
+        <div class="plate"></div>
+      </div>
+    </div>
+    <div class="message-card">
+      <h2 class="bday-title">
+        <span aria-hidden="true">🎂</span> Happy Birthday My Love Alma <span aria-hidden="true">❤️</span>
+      </h2>
+      <p class="bday-line">Today is your special day.</p>
+      <p class="bday-line">I wish you endless happiness, success, health, and beautiful moments.</p>
+      <p class="bday-line shimmer">Thank you for being in my life. 💕</p>
+      <button id="exitCelebration" class="pill-btn" data-testid="exit-celebration-btn">Back to countdown</button>
+    </div>
+  </section>
+
+  <!-- Settings dialog -->
+  <div class="modal-backdrop hidden" id="modalBackdrop" data-testid="settings-modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-header">
+        <h3 id="settingsTitle">Settings <span aria-hidden="true">🎀</span></h3>
+        <button id="closeSettings" class="icon-btn" data-testid="close-settings-btn" aria-label="Close settings">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <label class="field">
+          <span>Her name</span>
+          <input type="text" id="nameInput" placeholder="Alma" data-testid="name-input" />
+        </label>
+        <label class="field">
+          <span>Birthday date</span>
+          <input type="date" id="dateInput" data-testid="date-input" />
+        </label>
+        <label class="field">
+          <span>Birthday time</span>
+          <input type="time" id="timeInput" data-testid="time-input" />
+        </label>
+        <p class="hint">Saved locally on this device only — nothing leaves your browser.</p>
+      </div>
+      <div class="modal-footer">
+        <button id="resetSettings" class="ghost-btn" data-testid="reset-settings-btn">Reset</button>
+        <button id="saveSettings" class="pill-btn primary" data-testid="save-settings-btn">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <span><span class="heart-pop">♥</span> From your son</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
